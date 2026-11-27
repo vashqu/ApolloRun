@@ -1,0 +1,252 @@
+.field-panel {
+  color: inherit;
+  padding: 1.35rem;
+  text-align: left;
+  font-family: inherit;
+  --field-line: color-mix(in srgb, currentColor 17%, transparent);
+  --field-fill: color-mix(in srgb, currentColor 5%, transparent);
+}
+.field-title,
+.field-actions,
+.field-line,
+.field-tabs,
+.field-record-actions,
+.field-direction,
+.field-help label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.field-title h2,
+.field-panel h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+.field-title h2 {
+  font-size: 1.4rem;
+  letter-spacing: -0.035em;
+}
+.field-symbol {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.7rem;
+  display: grid;
+  place-items: center;
+  color: #263428;
+  background: #f9cc52;
+}
+.field-sub,
+.field-foot,
+.field-empty p,
+.field-help p {
+  line-height: 1.5;
+  font-size: 0.91rem;
+  opacity: 0.85;
+  margin: 0.85rem 0 1rem;
+}
+.field-foot {
+  font-size: 0.81rem;
+  margin-top: 1.2rem;
+}
+.field-panel button {
+  cursor: pointer;
+  font: inherit;
+}
+.field-panel button:focus-visible,
+.field-panel summary:focus-visible {
+  outline: 3px solid #0a86bb;
+  outline-offset: 2px;
+}
+.field-panel button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.field-primary,
+.field-secondary,
+.field-text,
+.field-record-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  border-radius: 0.6rem;
+  font-weight: 650 !important;
+}
+.field-primary,
+.field-secondary {
+  padding: 0.6rem 0.95rem;
+}
+.field-primary {
+  background: #f5c846;
+  color: #172625;
+  border: 1px solid #d5a729;
+}
+.field-secondary {
+  background: var(--field-fill);
+  color: inherit;
+  border: 1px solid var(--field-line);
+}
+.field-text,
+.field-record-actions button {
+  background: none;
+  color: inherit;
+  border: 0;
+  padding: 0.3rem 0.4rem;
+}
+.field-text {
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+.field-actions {
+  margin: 0.9rem 0;
+  flex-wrap: wrap;
+}
+.field-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 1rem 0;
+  border-top: 1px solid var(--field-line);
+}
+.field-metrics div {
+  padding: 0.8rem 0.35rem;
+  border-bottom: 1px solid var(--field-line);
+}
+.field-metrics span,
+.field-direction small,
+.field-record-open small {
+  display: block;
+  font-size: 0.8rem;
+  opacity: 0.78;
+}
+.field-metrics strong {
+  display: block;
+  font-size: 1.65rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+}
+.field-metrics small {
+  font-size: 0.78rem;
+  letter-spacing: 0;
+}
+.field-direction,
+.field-notice,
+.field-record {
+  border: 1px solid var(--field-line);
+  border-radius: 0.7rem;
+  padding: 0.8rem;
+  margin: 0.65rem 0;
+}
+.field-notice,
+.field-direction {
+  background: var(--field-fill);
+  font-size: 0.9rem;
+}
+.field-line {
+  min-height: 2rem;
+  font-size: 0.9rem;
+}
+.field-help {
+  margin-top: 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--field-line);
+  font-size: 0.89rem;
+}
+.field-help summary {
+  cursor: pointer;
+  font-weight: 650;
+  min-height: 2.3rem;
+  align-content: center;
+}
+.field-help label {
+  min-height: 2.75rem;
+}
+.field-help input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: #987400;
+}
+.field-help a {
+  text-decoration: underline;
+}
+.field-tabs {
+  padding: 0.25rem;
+  background: var(--field-fill);
+  border: 1px solid var(--field-line);
+  border-radius: 0.7rem;
+  gap: 0.1rem;
+  margin: 0.8rem 0 1rem;
+}
+.field-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  flex: 1;
+  border: 0;
+  border-radius: 0.45rem;
+  min-height: 2.65rem;
+  color: inherit;
+  background: transparent;
+}
+.field-tabs button[aria-pressed="true"] {
+  background: #f3cc61;
+  color: #1a2a24;
+  font-weight: 650;
+}
+.field-empty {
+  padding: 1.5rem 0.8rem;
+  text-align: center;
+}
+.field-empty svg {
+  margin: 0 auto 0.75rem;
+}
+.field-record {
+  padding: 0.55rem 0.7rem;
+}
+.field-record-open {
+  width: 100%;
+  text-align: left;
+  background: none;
+  color: inherit;
+  border: 0;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+}
+.field-record-actions {
+  justify-content: flex-end;
+  border-top: 1px solid var(--field-line);
+  margin-top: 0.4rem;
+  flex-wrap: wrap;
+}
+.field-record-actions button {
+  font-size: 0.8rem;
+  min-width: 2.75rem;
+}
+.field-trace {
+  width: 100%;
+  max-height: 11rem;
+  background: var(--field-fill);
+  border-radius: 0.5rem;
+  color: #5b82b5;
+}
+.field-trace polyline {
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.field-trace circle {
+  fill: #e6b839;
+  stroke: currentColor;
+  stroke-width: 0.8;
+}
+.field-record-open .field-trace {
+  width: 4.7rem;
+  flex-shrink: 0;
+}

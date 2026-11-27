@@ -1,0 +1,25 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    volumes:
+      - ./data:/srv/apollorun/data:ro
+    environment:
+      APOLLORUN_DATA: /srv/apollorun/data/${APOLLORUN_REGION:-greater-athens}.json.gz
+      APOLLORUN_SHADOW_SECONDS: ${APOLLORUN_SHADOW_SECONDS:-300}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)"]
+      interval: 15s
+      timeout: 7s
+      retries: 6
+      start_period: 40s
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "${APOLLORUN_PORT:-8080}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
